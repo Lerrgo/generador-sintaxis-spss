@@ -955,14 +955,17 @@ class App:
             title = f"ESTUDIO {project} - {month} {year}"
             ct_lines = []
             table_num = 1
-            for i in range(0, len(row_variables), 3):
-                chunk = row_variables[i:i + 3]
+
+            for i in range(0, len(row_variables), 1):
+                chunk = row_variables[i:i + 1]
                 ct_lines.append(make_table_block(chunk, table_num, cross_vars, title))
                 table_num += 1
+
             average_rows = [r for r in selected if r.get("average")]
             avg_table_num = 1
-            for i in range(0, len(average_rows), 3):
-                chunk = average_rows[i:i + 3]
+
+            for i in range(0, len(average_rows), 8):
+                chunk = average_rows[i:i + 8]
                 ct_lines.append(make_average_table_block(chunk, avg_table_num, cross_vars, title))
                 avg_table_num += 1
             output = ""
